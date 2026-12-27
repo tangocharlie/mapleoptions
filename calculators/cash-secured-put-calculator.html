@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en-CA"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cash-Secured Put Calculator Canada — MapleOptions.ca</title>
+<meta name="description" content="Free cash-secured put calculator. Premium, breakeven, cash required and payoff at expiry.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:#14201a;background:#f7f8f7;line-height:1.6}
+header{background:#0b3d2e;color:#fff;padding:18px 20px}header a{color:#fff;text-decoration:none;font-weight:800;font-size:22px}header span{color:#ff5a5a}
+nav{margin-top:8px}nav a{font-size:15px;font-weight:600;margin-right:18px}
+main{max-width:900px;margin:0 auto;padding:32px 20px 60px}.card{background:#fff;border:1px solid #e2e8e4;border-radius:16px;padding:26px;margin-bottom:18px}
+label{display:block;font-weight:700;margin:16px 0 6px}input{width:100%;padding:12px;border:1px solid #cbd5cf;border-radius:10px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.result{background:#eef7f1;border-radius:12px;padding:16px}.result b{font-size:24px;display:block}
+table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid #e2e8e4;text-align:right}th:first-child,td:first-child{text-align:left}
+.note{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:16px;font-size:14px}
+footer{max-width:900px;margin:0 auto;padding:20px;color:#5b6b62;font-size:14px}
+</style></head><body>
+<header><a href="/">🍁 Maple<span>Options</span>.ca</a>
+<nav><a href="/calculators/covered-call-calculator.html">Covered Call</a><a href="/calculators/cash-secured-put-calculator.html">Cash-Secured Put</a><a href="/calculators/wheel-strategy-tracker.html">Wheel</a><a href="/disclosure.html">Disclosure</a></nav></header>
+<main>
+<h1>Cash-Secured Put Calculator</h1>
+<p>Sell a put, keep cash aside to buy 100 shares if assigned. See premium, breakeven, and cash required instantly.</p>
+<div class="card">
+<label>Current stock price ($)</label><input id="stock" type="number" step="0.01" value="50">
+<label>Put strike price ($)</label><input id="strike" type="number" step="0.01" value="45">
+<label>Premium per share ($)</label><input id="premium" type="number" step="0.01" value="1.50">
+<label>Number of contracts</label><input id="contracts" type="number" step="1" min="1" value="1">
+<label>Days to expiry</label><input id="days" type="number" step="1" min="1" value="30">
+</div>
+<div class="card"><div class="grid">
+<div class="result">Premium collected<b id="rPremium"></b></div>
+<div class="result">Breakeven<b id="rBE"></b></div>
+<div class="result">Cash required<b id="rCash"></b></div>
+<div class="result">Return on cash<b id="rReturn"></b></div>
+<div class="result">Annualized return<b id="rAnnual"></b></div>
+<div class="result">Max profit<b id="rMax"></b></div>
+</div></div>
+<div class="card"><h2>Payoff at expiry</h2>
+<table><thead><tr><th>Stock at expiry</th><th>Profit / Loss</th><th>Assigned?</th></tr></thead><tbody id="payoff"></tbody></table></div>
+<p class="note"><strong>Not financial advice.</strong> Excludes commissions, fees, taxes, and early assignment. In a TFSA/RRSP, confirm your broker allows cash-secured puts and that you hold enough cash. <a href="/disclosure.html">Affiliate disclosure</a></p>
+</main>
+<footer>© 2026 MapleOptions.ca · Education only, not financial advice. · <a href="/disclosure.html">Affiliate Disclosure</a></footer>
+<script>
+function money(n){return (n<0?'-$':'$')+Math.abs(n).toFixed(2).replace(/\.00$/,'');}
+function calc(){
+ var stock=+document.getElementById('stock').value||0,
+ strike=+document.getElementById('strike').value||0,
+ premium=+document.getElementById('premium').value||0,
+ contracts=+document.getElementById('contracts').value||1,
+ days=+document.getElementById('days').value||30,
+ shares=contracts*100,
+ prem=premium*shares, cash=strike*shares, be=strike-premium,
+ ret=cash?prem/cash*100:0, annual=ret*365/days;
+ rPremium.textContent=money(prem); rBE.textContent=money(be);
+ rCash.textContent=money(cash); rReturn.textContent=ret.toFixed(2)+'%';
+ rAnnual.textContent=annual.toFixed(1)+'%'; rMax.textContent=money(prem);
+ var prices=[strike*0.8,be,strike,stock,stock*1.1],html='';
+ prices.forEach(function(p){
+   var pl=(p>=strike?premium:(premium-(strike-p)))*shares;
+   html+='<tr><td>'+money(p)+'</td><td>'+money(pl)+'</td><td>'+(p<strike?'Yes':'No')+'</td></tr>';
+ });
+ payoff.innerHTML=html;
+}
+['stock','strike','premium','contracts','days'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+calc();
+</script></body></html>
