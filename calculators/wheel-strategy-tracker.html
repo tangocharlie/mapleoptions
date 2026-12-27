@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en-CA"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wheel Strategy Tracker Canada — MapleOptions.ca</title>
+<meta name="description" content="Track the full wheel: cash-secured put, assignment, covered calls, adjusted cost basis and profit if called away.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:#14201a;background:#f7f8f7;line-height:1.6}
+header{background:#0b3d2e;color:#fff;padding:18px 20px}header a{color:#fff;text-decoration:none;font-weight:800;font-size:22px}header span{color:#ff5a5a}
+nav{margin-top:8px}nav a{font-size:15px;font-weight:600;margin-right:18px}
+main{max-width:900px;margin:0 auto;padding:32px 20px 60px}.card{background:#fff;border:1px solid #e2e8e4;border-radius:16px;padding:26px;margin-bottom:18px}
+label{display:block;font-weight:700;margin:16px 0 6px}input{width:100%;padding:12px;border:1px solid #cbd5cf;border-radius:10px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.result{background:#eef7f1;border-radius:12px;padding:16px}.result b{font-size:24px;display:block}
+.note{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:16px;font-size:14px}
+footer{max-width:900px;margin:0 auto;padding:20px;color:#5b6b62;font-size:14px}
+</style></head><body>
+<header><a href="/">🍁 Maple<span>Options</span>.ca</a>
+<nav><a href="/calculators/covered-call-calculator.html">Covered Call</a><a href="/calculators/cash-secured-put-calculator.html">Cash-Secured Put</a><a href="/calculators/wheel-strategy-tracker.html">Wheel</a><a href="/disclosure.html">Disclosure</a></nav></header>
+<main>
+<h1>Wheel Strategy Tracker</h1>
+<p>Put premium + covered call premiums lower your real cost basis. Enter your full cycle.</p>
+<div class="card"><h2>1. Cash-secured put</h2>
+<label>Put strike / assignment price ($)</label><input id="putStrike" type="number" step="0.01" value="45">
+<label>Put premium per share ($)</label><input id="putPremium" type="number" step="0.01" value="1.50">
+<label>Number of contracts</label><input id="contracts" type="number" step="1" min="1" value="1">
+</div>
+<div class="card"><h2>2. Covered calls after assignment</h2>
+<label>Total call premium collected per share ($)</label><input id="callPremium" type="number" step="0.01" value="2.40">
+<label>Call strike you will be called away at ($)</label><input id="callStrike" type="number" step="0.01" value="48">
+<label>Current stock price ($)</label><input id="stock" type="number" step="0.01" value="46">
+</div>
+<div class="card"><div class="grid">
+<div class="result">Total premium collected<b id="rPremium"></b></div>
+<div class="result">Adjusted cost basis / share<b id="rBasis"></b></div>
+<div class="result">Profit if called away<b id="rCalled"></b></div>
+<div class="result">Unrealized P/L now<b id="rNow"></b></div>
+<div class="result">Return if called away<b id="rReturn"></b></div>
+</div></div>
+<p class="note"><strong>Not financial advice.</strong> Adjusted cost basis here is for tracking only. For taxes, especially in non-registered accounts, premium treatment and superficial loss rules are more complex. <a href="/disclosure.html">Affiliate disclosure</a></p>
+</main>
+<footer>© 2026 MapleOptions.ca · Education only, not financial advice. · <a href="/disclosure.html">Affiliate Disclosure</a></footer>
+<script>
+function money(n){return (n<0?'-$':'$')+Math.abs(n).toFixed(2).replace(/\.00$/,'');}
+function calc(){
+ var putStrike=+document.getElementById('putStrike').value||0,
+ putPremium=+document.getElementById('putPremium').value||0,
+ callPremium=+document.getElementById('callPremium').value||0,
+ callStrike=+document.getElementById('callStrike').value||0,
+ stock=+document.getElementById('stock').value||0,
+ contracts=+document.getElementById('contracts').value||1,
+ shares=contracts*100,
+ totalPremium=(putPremium+callPremium)*shares,
+ basis=putStrike-putPremium-callPremium,
+ called=((callStrike-putStrike)+putPremium+callPremium)*shares,
+ now=((stock-putStrike)+putPremium+callPremium)*shares,
+ capital=putStrike*shares;
+ rPremium.textContent=money(totalPremium);
+ rBasis.textContent=money(basis);
+ rCalled.textContent=money(called);
+ rNow.textContent=money(now);
+ rReturn.textContent=(capital?called/capital*100:0).toFixed(1)+'%';
+}
+['putStrike','putPremium','callPremium','callStrike','stock','contracts'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+calc();
+</script></body></html>
