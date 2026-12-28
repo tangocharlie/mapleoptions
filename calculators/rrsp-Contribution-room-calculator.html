@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en-CA"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RRSP Contribution Room Calculator 2027 | MapleOptions.ca</title><meta name="description" content="Estimate new 2027 RRSP room: 18% of 2026 earned income up to $35,390, minus pension adjustment, plus unused room.">
+<link rel="canonical" href="https://mapleoptions.ca/calculators/rrsp-contribution-room-calculator.html">
+<style>body{font-family:system-ui,Arial,sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.6;color:#17202a}a{color:#0b7a4b}label{display:block;margin:16px 0 6px;font-weight:600}input{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box}button{background:#0b7a4b;color:#fff;border:0;padding:13px 22px;border-radius:8px;font-weight:700;margin-top:20px;cursor:pointer}.box{background:#f6f7f9;border:1px solid #e5e7eb;border-radius:12px;padding:18px;margin:20px 0}.result{font-size:28px;font-weight:800}footer{margin-top:40px;font-size:14px;color:#555}</style></head>
+<body><p><a href="/">← MapleOptions.ca</a></p><h1>RRSP Contribution Room Calculator 2027</h1>
+<p>2027 RRSP dollar limit is <strong>$35,390</strong>, based on 2026 earned income.</p>
+<label>2026 earned income ($)</label><input id="inc" type="number" value="80000">
+<label>Pension adjustment ($)</label><input id="pa" type="number" value="0">
+<label>Unused RRSP room carried forward ($)</label><input id="unused" type="number" value="0">
+<button onclick="calc()">Calculate room</button>
+<div class="box"><div>Estimated total 2027 RRSP room</div><div class="result" id="out">—</div><p id="detail"></p></div>
+<p>CRA Notice of Assessment is authoritative. Earned income is not all income, rental and investment income generally do not count.</p>
+<p>Compare <a href="/calculators/tfsa-contribution-room-calculator.html">TFSA room</a> and <a href="/best-options-brokers-canada.html">best options brokers in Canada</a>.</p>
+<script>function m(n){return n.toLocaleString('en-CA',{style:'currency',currency:'CAD',maximumFractionDigits:0})}
+function calc(){let inc=+incEl.value||0} 
+const incEl=document.getElementById('inc');
+function calc(){let inc=+document.getElementById('inc').value||0,pa=+document.getElementById('pa').value||0,u=+document.getElementById('unused').value||0;
+let fresh=Math.max(0,Math.min(inc*0.18,35390)-pa);document.getElementById('out').textContent=m(fresh+u);
+document.getElementById('detail').textContent='New room earned: '+m(fresh)+' plus unused carried forward '+m(u)+'.';}calc();</script>
+<footer><p>Educational content only, not tax or financial advice.</p><p><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/disclosure.html">Disclosure</a></p></footer></body></html>
