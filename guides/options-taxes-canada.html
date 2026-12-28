@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en-CA"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Options Taxes in Canada: Capital Gains, Premiums and Assignment</title>
+<meta name="description" content="How options are taxed in Canada in non-registered accounts: sold puts and calls, assignment, expired options, USD reporting, superficial losses and T5008 slips.">
+<link rel="canonical" href="https://mapleoptions.ca/guides/options-taxes-canada.html">
+<style>body{font-family:system-ui,Arial,sans-serif;max-width:860px;margin:0 auto;padding:24px;line-height:1.65;color:#17202a}a{color:#b91c1c}.box{background:#fff7ed;border:1px solid #fed7aa;padding:16px;border-radius:12px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:10px;text-align:left}footer{margin-top:40px;color:#666;font-size:.9em}</style></head><body>
+<p><a href="/">← MapleOptions.ca</a></p>
+<h1>Options Taxes in Canada</h1>
+<p>For most Canadian investors in a <strong>non-registered account</strong>, options gains and losses are capital gains and losses: 50% included in income. The tricky part is timing, especially when an option is assigned instead of closed.</p>
+<div class="box"><strong>Educational only, not tax advice.</strong> Keep your own records in CAD. Broker T5008 slips are often incomplete for options and USD trades.</div>
+<h2>Quick table</h2>
+<table><tr><th>Event</th><th>Tax treatment</th></tr>
+<tr><td>Sold option expires worthless</td><td>Premium is a capital gain in expiry year</td></tr>
+<tr><td>Sold option bought back</td><td>Premium minus buyback cost = gain or loss</td></tr>
+<tr><td>Bought option expires worthless</td><td>Premium paid is a capital loss</td></tr>
+<tr><td>Bought option sold</td><td>Sale price minus premium = gain or loss</td></tr>
+<tr><td>Cash-secured put assigned</td><td>No immediate gain; premium reduces share cost base (ACB)</td></tr>
+<tr><td>Covered call assigned</td><td>Premium adds to share sale proceeds</td></tr></table>
+<h2>Assignment changes everything</h2>
+<p>Example: sell a $50 put for $2 premium, get assigned. Your share ACB is generally $48 per share, not $50, because the $2 premium reduces cost. You do not report a $2 gain that year. See <a href="/guides/options-assignment-canada.html">options assignment in Canada</a>.</p>
+<p>Covered call example: shares ACB $40, sell $50 call for $2, assigned. Proceeds are $52 per share, gain is $12, not $10 plus a separate $2.</p>
+<h2>USD options: report in CAD</h2>
+<p>Convert each premium, buyback and assignment amount to CAD using the exchange rate on that transaction date. A USD gain can be a CAD loss and vice versa. Holding USD cash also creates FX gains or losses when spent. For large conversions see <a href="/norberts-gambit-calculator.html">Norbert's Gambit calculator</a>.</p>
+<h2>Traps</h2>
+<ul>
+<li><strong>Superficial loss:</strong> selling shares at a loss and buying identical shares, or certain in-the-money options, within 30 days before or after can deny the loss.</li>
+<li><strong>Registered accounts:</strong> no capital gains tax in a <a href="/guides/options-in-tfsa.html">TFSA</a> or <a href="/guides/options-in-rrsp.html">RRSP</a>, but losses cannot be claimed and frequent trading can be taxed as business income.</li>
+<li><strong>Business income risk:</strong> very frequent, short-term trading as a livelihood can be fully taxed, not capital gains.</li>
+<li><strong>Year-end expiry:</strong> an option sold in December expiring in January is generally reported in January, not when premium received.</li>
+</ul>
+<h2>Records to keep</h2>
+<p>Date, ticker, strike, expiry, premium, fees, FX rate, close or assignment price, and resulting share ACB. Reconcile against T5008 and annual trading summary, do not copy blindly.</p>
+<p>Strategies: <a href="/guides/covered-calls-canada.html">covered calls</a> · <a href="/guides/cash-secured-puts-canada.html">cash-secured puts</a> · <a href="/guides/wheel-strategy-canada.html">wheel strategy</a></p>
+<footer>© 2027 MapleOptions.ca · <a href="/about.html">About</a> · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a></footer>
+</body></html>
